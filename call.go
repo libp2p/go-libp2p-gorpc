@@ -41,12 +41,12 @@ func newCall(ctx context.Context, dest peer.ID, svcName, svcMethod string, args,
 		panic(fmt.Sprintf("%s: method argument is not exported or builtin", sID))
 	}
 
-	if !isExportedOrBuiltinType(reflect.TypeOf(args)) {
-		panic(fmt.Sprintf("%s: method reply argument is not exported or builtin", sID))
-	}
-
 	if reply == nil || reflect.TypeOf(reply).Kind() != reflect.Ptr {
 		panic(fmt.Sprintf("%s: reply type must be a pointer to a type", sID))
+	}
+
+	if !isExportedOrBuiltinType(reflect.TypeOf(reply)) {
+		panic(fmt.Sprintf("%s: method reply argument is not exported or builtin", sID))
 	}
 
 	ctx2, cancel := context.WithCancel(ctx)
